@@ -129,3 +129,7 @@ MODELS = {
 ```
 
 `python run_eval.py --models kimi-vl` will now build/start that container, wait for it to become healthy, run it over every test case, and tear it back down when done. (For a checkpoint you trained rather than a Hugging Face model, see [Serving trained checkpoints](#serving-trained-checkpoints) instead — same idea, but the service mounts a local directory under `volumes:` rather than pulling `--model` from the Hub.)
+
+## License
+
+CC BY 4.0 — see [LICENSE](LICENSE).
