@@ -1,0 +1,11 @@
+results/
+docker/.env
+data/
+
+checkpoints/*
+!checkpoints/.gitkeep
+
+__pycache__/
+*.pyc
+
+.vscode/

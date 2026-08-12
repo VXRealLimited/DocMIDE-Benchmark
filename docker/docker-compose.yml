@@ -1,0 +1,229 @@
+﻿version: "3.9"
+
+# Shared config for all vLLM-served models.
+x-vllm: &vllm
+  image: glm-ocr-vllm
+  environment:
+    - HF_TOKEN=${HF_TOKEN}
+    - VLLM_WSL2_ENABLE_PIN_MEMORY=1
+  build:
+    context: .
+    dockerfile: vllm.Dockerfile
+  volumes:
+    - hf_cache:/root/.cache/huggingface
+  restart: unless-stopped
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+  healthcheck:
+    test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+    interval: 30s
+    timeout: 10s
+    retries: 5
+    start_period: 180s
+
+services:
+
+  # -- PaddleOCR-VL-1.6 -------------------------
+  paddle:
+    <<: *vllm
+    ports:
+      - "33367:8000"
+    command:
+      - "--model"
+      - "PaddlePaddle/PaddleOCR-VL-1.6"
+      - "--served-model-name"
+      - "paddleocr-vl"
+      - "--trust-remote-code"
+
+  # -- GLM-OCR -----------------------------------------------
+  glm:
+    <<: *vllm
+    ports:
+      - "33368:8000"
+    command:
+      - "--model"
+      - "zai-org/GLM-OCR"
+      - "--served-model-name"
+      - "glm-ocr"
+      - "--max-model-len"
+      - "32768"
+
+  # -- DeepSeek OCR 2 ----------------------------------------------------------
+  deepseek:
+    <<: *vllm
+    ports:
+      - "33369:8000"
+    command:
+      - "--model"
+      - "deepseek-ai/DeepSeek-OCR-2"
+      - "--served-model-name"
+      - "deepseek-ocr-2"
+      - "--trust-remote-code"
+
+  # -- Unlimited OCR ---------------------------------------------------
+  unlimited:
+    <<: *vllm
+    ports:
+      - "33370:8000"
+    command:
+      - "--model"
+      - "baidu/Unlimited-OCR"
+      - "--served-model-name"
+      - "unlimited-ocr"
+      - "--trust-remote-code"
+      - "--max-model-len"
+      - "32768"
+
+  # -- FireRed-OCR -----------------------------------------------
+  firered:
+    <<: *vllm
+    ports:
+      - "33371:8000"
+    command:
+      - "--model"
+      - "FireRedTeam/FireRed-OCR"
+      - "--served-model-name"
+      - "firered-ocr"
+      - "--max-model-len"
+      - "32768"
+
+  # -- Eagle VLM -------------------------------------------------------
+  eagle:
+    <<: *vllm
+    ports:
+      - "33372:8000"
+    command:
+      - "--model"
+      - "nvidia/Eagle2.5-8B"
+      - "--served-model-name"
+      - "eagle"
+      - "--trust-remote-code"
+      - "--max-model-len"
+      - "32768"
+
+  # -- Qianfan OCR ------------------------------------------------------
+  qianfan:
+    <<: *vllm
+    ports:
+      - "33373:8000"
+    command:
+      - "--model"
+      - "baidu/Qianfan-OCR"
+      - "--served-model-name"
+      - "qianfan-ocr"
+      - "--trust-remote-code"
+
+  # -- InternVL 3.5 -----------------------------------------------------
+  internvl:
+    <<: *vllm
+    ports:
+      - "33374:8000"
+    command:
+      - "--model"
+      - "OpenGVLab/InternVL3_5-4B"
+      - "--served-model-name"
+      - "internvl-3_5"
+      - "--trust-remote-code"
+      - "--max-model-len"
+      - "32768"
+
+  # -- MiniCPM-V --------------------------------------------------------
+  minicpm:
+    <<: *vllm
+    ports:
+      - "33375:8000"
+    command:
+      - "--model"
+      - "openbmb/MiniCPM-V-4_5"
+      - "--served-model-name"
+      - "minicpm-v"
+      - "--trust-remote-code"
+      - "--max-model-len"
+      - "16384"
+
+  # -- Qwen 3.5 ----------------------------------------------------------
+  qwen-vl:
+    <<: *vllm
+    ports:
+      - "33376:8000"
+    command:
+      - "--model"
+      - "Qwen/Qwen3.5-4B"
+      - "--served-model-name"
+      - "qwen-vl"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "100"
+
+  qwen-4b-sft-old:
+    <<: *vllm
+    ports:
+      - "33382:8000"
+    volumes:
+      - ../checkpoints/qwen3.5-4b-sft-old:/model:ro
+    command:
+      - "--model"
+      - "/model"
+      - "--served-model-name"
+      - "qwen3.5-4b-sft-old"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "100"
+
+  qwen-4b-sft-new:
+    <<: *vllm
+    ports:
+      - "33383:8000"
+    volumes:
+      - ../checkpoints/qwen3.5-4b-sft-new:/model:ro
+    command:
+      - "--model"
+      - "/model"
+      - "--served-model-name"
+      - "qwen3.5-4b-sft-new"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "100"
+
+  qwen-4b-grpo-old:
+    <<: *vllm
+    ports:
+      - "33384:8000"
+    volumes:
+      - ../checkpoints/qwen3.5-4b-grpo-old:/model:ro
+    command:
+      - "--model"
+      - "/model"
+      - "--served-model-name"
+      - "qwen3.5-4b-grpo-old"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "100"
+
+  qwen-4b-grpo-new:
+    <<: *vllm
+    ports:
+      - "33385:8000"
+    volumes:
+      - ../checkpoints/qwen3.5-4b-grpo-new:/model:ro
+    command:
+      - "--model"
+      - "/model"
+      - "--served-model-name"
+      - "qwen3.5-4b-grpo-new"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "100"
+
+volumes:
+  hf_cache:

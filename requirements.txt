@@ -1,0 +1,6 @@
+# Talks to vLLM over HTTP -- no GPU or training deps needed locally
+# (Docker + nvidia-container-toolkit runs the model servers).
+openai
+pillow
+requests
+huggingface_hub  # auto-downloads data/ from HF Hub if it's not present locally
