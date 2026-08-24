@@ -1,10 +1,10 @@
-# ImplicitIR Benchmark
+# DocMIDE Benchmark
 
 Evaluates vision-language models (VLMs) on document question-answering that requires implicit reasoning rather than plain OCR transcription. Serves each candidate model locally through vLLM (via Docker) and scores it against a held-out test set.
 
-ImplicitIR Benchmark is a document reasoning dataset of ~3.4k images of administrative and regulatory documents (permits, inspection reports, penalty notices, customs declarations, test certificates) paired with multi-step samples requiring implicit reasoning over the document's contents. Rather than testing plain text extraction, these samples demand calculations, comparisons, or derivations from the document's contents — e.g. computing days elapsed between dates, summing filtered values, or verifying numerical consistency across fields. This repo is the standalone benchmark/eval harness; training code lives in [VXRealLimited/ImplicitIR](https://github.com/VXRealLimited/ImplicitIR).
+DocMIDE Benchmark is a document reasoning dataset of ~3.4k images of administrative and regulatory documents (permits, inspection reports, penalty notices, customs declarations, test certificates) paired with multi-step samples requiring implicit reasoning over the document's contents. Rather than testing plain text extraction, these samples demand calculations, comparisons, or derivations from the document's contents — e.g. computing days elapsed between dates, summing filtered values, or verifying numerical consistency across fields. This repo is the standalone benchmark/eval harness; training code lives in [VXRealLimited/DocMIDE](https://github.com/VXRealLimited/DocMIDE).
 
-`run_eval.py` pulls both the candidate models and the test split from [Hugging Face](https://huggingface.co/datasets/VXRealLimited/ImplicitIR) automatically: models via `docker/docker-compose.yml`, the dataset into `data/` the first time you run an eval.
+`run_eval.py` pulls both the candidate models and the test split from [Hugging Face](https://huggingface.co/datasets/VXRealLimited/DocMIDE) automatically: models via `docker/docker-compose.yml`, the dataset into `data/` the first time you run an eval.
 
 ## Setup
 
